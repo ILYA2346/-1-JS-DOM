@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        .orange {
+            background-color: orange;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Задание 1 -->
+    <div id="container"></div>
+
+    <!-- Задание 2 -->
+    <button onclick="foo()">Добавить число</button>
+
+    <script>
+        const numbers = [];
+        for (let i = 0; i < 30; i++) {
+            numbers.push(Math.floor(Math.random() * 100));
+        }
+
+        const container = document.getElementById('container');
+        const table = document.createElement('table');
+        const tbody = document.createElement('tbody');
+
+        for (let i = 0; i < 5; i++) {
+            const tr = document.createElement('tr');
+            for (let j = 0; j < 6; j++) {
+                const td = document.createElement('td');
+                const value = numbers[i * 6 + j];
+                td.textContent = value;
+                if (value >= 50) {
+                    td.classList.add('orange');
+                }
+                tr.appendChild(td);
+            }
+            tbody.appendChild(tr);
+        }
+
+        table.appendChild(tbody);
+        container.appendChild(table);
+
+        function foo() {
+            const value = Math.floor(Math.random() * 100);
+            const td = document.createElement('td');
+            td.textContent = value;
+
+            if (value >= 50) {
+                td.classList.add('orange');
+            }
+
+            const rows = table.rows;
+            const lastRow = rows[rows.length - 1];
+
+            if (lastRow.cells.length < 6) {
+                lastRow.appendChild(td);
+            } else {
+                const newRow = document.createElement('tr');
+                newRow.appendChild(td);
+                table.tBodies[0].appendChild(newRow);
+            }
+        }
+    </script>
+</body>
+</html>
